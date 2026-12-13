@@ -1,5 +1,5 @@
 const {JSDOM}=require('jsdom'),fs=require('fs')
-let dom=new JSDOM(fs.readFileSync('public/index.html','utf8'),{url:'https://test.example',runScripts:'dangerously',beforeParse(w){w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.HTMLDialogElement.prototype.close=function(){this.open=false};w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.setTimeout=(f,d)=>{if(d<1000)f()}}})
+let dom=new JSDOM(fs.readFileSync('Rede-MG.html','utf8'),{url:'https://test.example',runScripts:'dangerously',beforeParse(w){w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.HTMLDialogElement.prototype.close=function(){this.open=false};w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.setTimeout=(f,d)=>{if(d<1000)f()}}})
 let w=dom.window,D=w.document,txt=()=>D.body.firstElementChild.nextElementSibling.innerText
 const click=t=>{let el=[...D.querySelectorAll(D.querySelector('dialog[open]')?'dialog button':'#root button')].find(e=>e.textContent.includes(t));if(!el)throw Error(t+' missing '+D.querySelector('#content')?.textContent.slice(0,260));el.click()}
 let val=(n,v)=>D.querySelector((D.querySelector('dialog[open]')?'dialog ':'')+'[name="'+n+'"]').value=v
