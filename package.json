@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"test":"node tests/story.cjs && node tests/verify.cjs"},"devDependencies":{"jsdom":"24.1.3"}}
